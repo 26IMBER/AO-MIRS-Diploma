@@ -1,0 +1,59 @@
+﻿@model Helpdeskwebsite.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Авторизация — АО МИРС";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center pt-5">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header bg-dark text-white text-center py-4">
+                    <h4 class="mb-0 fw-bold text-uppercase tracking-wide">Вход в систему</h4>
+                    <small class="text-muted text-white-50">Панель управления справочной службой</small>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-controller="Account" asp-action="Login" method="post">
+                        <!-- Вывод общих серверных ошибок валидации -->
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3 fw-bold"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-bold text-secondary"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted"><i class="bi bi-envelope"></i></span>
+                                <input asp-for="Email" class="form-control form-control-lg fs-6" placeholder="name@mirs.ru" />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small d-block mt-1"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Password" class="form-label fw-bold text-secondary"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted"><i class="bi bi-lock"></i></span>
+                                <input asp-for="Password" class="form-control form-control-lg fs-6" placeholder="••••••••" />
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger small d-block mt-1"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-dark btn-lg w-100 py-2 fw-bold text-uppercase shadow-sm">
+                            <i class="bi bi-box-arrow-in-right me-2"></i> Войти
+                        </button>
+                    </form>
+                </div>
+                <div class="card-footer bg-light text-center py-3">
+                    <a asp-controller="Directory" asp-action="Index" class="text-decoration-none text-muted small">
+                        <i class="bi bi-arrow-left me-1"></i> Вернуться к общему справочнику
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Подключаем скрипты валидации на стороне Razor (встроенные в шаблон .NET) -->
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
